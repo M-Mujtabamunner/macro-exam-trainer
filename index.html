@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macro Exam Trainer</title>
+<meta name="claude:search" content="A macroeconomics exam revision site covering fiscal policy, monetary policy, inflation and the quantity theory of money. Read short lessons, study AD-AS graphs, practise numericals and flashcards, and take multiple choice tests with instant results.">
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--ink:#1c2233;--mute:#5d667e;--acc:#3b4fd8;--soft:#eef0ff;--good:#157a43;--goodbg:#e4f6ec;--bad:#b32626;--badbg:#fdeaea;--warn:#fff6da;--line:#dfe2ee}
+@media (prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1b1e29;--ink:#e8eaf4;--mute:#a2a9bf;--acc:#93a0ff;--soft:#262b45;--good:#6fdc9d;--goodbg:#17301f;--bad:#ff9b9b;--badbg:#3a1c1c;--warn:#35301a;--line:#313649}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:20px}header small{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px}
+button:hover{border-color:var(--acc)}
+button.on,button.go{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+nav button{white-space:nowrap}
+@media (min-width:700px){nav{flex-wrap:wrap}}
+main{max-width:860px;margin:auto;padding:16px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+h2{margin:6px 0 12px;font-size:22px}h3{margin:0 0 8px;font-size:18px;color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.scroll{overflow-x:auto}
+.easy{background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0}
+.trick{background:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0}
+.formula{font:600 17px/1.8 Consolas,monospace;background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+figcaption{font-size:14px}
+svg{width:100%;height:auto;max-width:400px;display:block;margin:auto}
+svg text{fill:var(--ink);font-size:12px}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q label{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:5px 0;cursor:pointer}
+.q label.right{background:var(--goodbg);border-color:var(--good)}
+.q label.wrong{background:var(--badbg);border-color:var(--bad)}
+.why{display:none;font-size:15px;color:var(--mute);margin-top:6px}.graded .why{display:block}
+.result{border-radius:12px;padding:16px;margin:12px 0;font-size:17px}
+.pass{background:var(--goodbg)}.fail{background:var(--badbg)}
+input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.flash{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;cursor:pointer;white-space:pre-line}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header><h1>📚 Macro Exam Trainer — BSBA</h1><small>Learn → Memorise → Test. Exam topics: QTM · Fiscal Policy · Monetary Policy &amp; Taylor Rule · Case Study</small></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="start" data-title="Start here">
+<div class="card"><h3>How to use this (follow the order)</h3>
+<ol>
+<li><b>Basics</b> — read once. Do not skip if your concepts are weak.</li>
+<li><b>Fiscal Policy</b> — your main focus. Read twice.</li>
+<li><b>Tests</b> Part 1 and 2. A result appears after each part.</li>
+<li><b>Monetary</b>, <b>Inflation</b>, <b>QTM</b>, then <b>Graphs</b>.</li>
+<li><b>Numericals</b> — practise until you get 3 correct in a row of each type.</li>
+<li><b>Case Study</b>, then Tests Part 3 to 7.</li>
+<li>Before sleeping: <b>Flashcards</b> and the box below.</li>
+</ol>
+<div class="trick"><b>Memory rule:</b> read a box, close your eyes, say it aloud in your own words, then check. Reading alone does not stick.</div></div>
+<div class="card"><h3>⏱️ 10 lines you must know by heart</h3>
+<ol>
+<li>Fiscal policy = <b>Government</b> uses <b>G</b> (spending) and <b>T</b> (tax).</li>
+<li>Monetary policy = <b>Central bank</b> (SBP) uses <b>interest rate, OMO, CRR</b>.</li>
+<li>Recession → <b>Expansionary</b>: G↑, T↓, rate↓, buy bonds, CRR↓ → AD right.</li>
+<li>Inflation → <b>Contractionary</b>: G↓, T↑, rate↑, sell bonds, CRR↑ → AD left.</li>
+<li><b>M × V = P × Y</b></li>
+<li>Spending multiplier = <b>1 / (1 − MPC)</b>; Tax multiplier = <b>−MPC / (1 − MPC)</b>.</li>
+<li><b>Y = C + I + G + NX</b></li>
+<li>Taylor: <b>i = r* + π + 0.5(π − π*) + 0.5(output gap)</b></li>
+<li>Policy lags: <b>R-D-I-I</b> = Recognition, Decision, Implementation, Impact.</li>
+<li>Cost ↑ → SRAS left → <b>stagflation</b>. Demand ↑ → AD right → demand-pull inflation.</li>
+</ol></div>
+<div class="card"><h3>Your scores</h3><div id="scores"></div></div>
+</section>
+
+<section id="abbr" data-title="Abbreviations">
+<div class="card"><h3>Every short form, in easy words</h3>
+<input type="text" id="find" placeholder="Search, e.g. MPC" aria-label="Search abbreviations">
+<div class="scroll"><table id="abbrT"></table></div></div>
+</section>
+
+<section id="basics" data-title="1. Basics">
+<div class="card"><h3>What is an economy trying to do?</h3>
+<p>Three goals: <b>growth</b> (more goods), <b>low unemployment</b> (people have jobs) and <b>stable prices</b> (low inflation).</p></div>
+<div class="card"><h3>Words you must understand</h3><div class="scroll"><table>
+<tr><th>Word</th><th>Meaning</th><th>Easy example</th></tr>
+<tr><td>GDP</td><td>Value of all final goods and services made in a country in one year</td><td>Total "income" of the country</td></tr>
+<tr><td>Nominal GDP</td><td>GDP at current prices (= P × Y)</td><td>Rises even if only prices rise</td></tr>
+<tr><td>Real GDP (Y)</td><td>GDP with price changes removed</td><td>Real quantity produced</td></tr>
+<tr><td>Potential GDP (Yf)</td><td>Output when resources are fully employed</td><td>Factory running at normal full capacity</td></tr>
+<tr><td>Inflation (π)</td><td>Continuous rise in the general price level</td><td>Same Rs 100 buys less</td></tr>
+<tr><td>Unemployment</td><td>Willing and able to work, but no job</td><td>Graduate still searching</td></tr>
+<tr><td>Aggregate Demand (AD)</td><td>Total spending on goods at each price level</td><td>Everyone's shopping together</td></tr>
+<tr><td>Aggregate Supply (AS)</td><td>Total output producers make at each price level</td><td>Everyone's production together</td></tr>
+<tr><td>Disposable income</td><td>Income after tax (Yd = Y − T)</td><td>Money in your pocket</td></tr>
+</table></div></div>
+<div class="card"><h3>Demand side and supply side</h3>
+<div class="formula">AD = C + I + G + NX</div>
+<p><b>C</b> consumption (households), <b>I</b> investment (businesses buying machines, buildings), <b>G</b> government spending, <b>NX</b> exports − imports.</p>
+<ul><li><b>AD slopes down:</b> when prices rise, people can buy less.</li>
+<li><b>SRAS slopes up:</b> higher prices make firms produce more (short run, wages fixed).</li>
+<li><b>LRAS is vertical:</b> in the long run output = potential GDP, whatever the price.</li></ul>
+<div class="easy">💡 <b>Samjho:</b> AD = khareedne wale. AS = banane wale. Jahan dono milte hain, wahan price aur output decide hota hai.</div></div>
+<div class="card"><h3>What shifts the curves?</h3><div class="scroll"><table>
+<tr><th>Curve</th><th>Shifts RIGHT when</th><th>Shifts LEFT when</th></tr>
+<tr><td>AD</td><td>G↑, T↓, interest rate↓, money supply↑, confidence↑, exports↑</td><td>G↓, T↑, interest rate↑, money supply↓, confidence↓</td></tr>
+<tr><td>SRAS</td><td>Oil/wages/input costs↓, better technology</td><td>Oil/wages/input costs↑, floods, war, supply disruption</td></tr>
+<tr><td>LRAS</td><td>More labour, capital, technology, education</td><td>Destruction of resources</td></tr>
+</table></div></div>
+</section>
+
+<section id="fiscal" data-title="2. Fiscal Policy ⭐">
+<div class="card"><h3>What is fiscal policy?</h3>
+<p><b>Fiscal policy is the use of government spending (G) and taxation (T) by the government to control the economy.</b></p>
+<div class="easy">💡 <b>Samjho:</b> Fiscal = <b>F</b>inance ministry. Government apna kharcha aur tax badal kar economy ko tez ya slow karti hai.</div></div>
+<div class="card"><h3>Tools</h3><div class="scroll"><table>
+<tr><th>Tool</th><th>Meaning</th><th>Effect of increase</th></tr>
+<tr><td><b>Government spending (G)</b></td><td>Roads, dams, schools, salaries</td><td>Directly raises AD → jobs, income ↑</td></tr>
+<tr><td><b>Taxation (T)</b></td><td>Income tax, sales tax</td><td>Lowers disposable income → C ↓ → AD ↓</td></tr>
+<tr><td>Transfer payments (TR)</td><td>Money given with no work in return (BISP, pensions, unemployment benefit)</td><td>Raises disposable income → C ↑</td></tr>
+</table></div><p>Your notes list two <b>basic</b> tools: government spending and taxation.</p></div>
+<div class="card"><h3>Gap 1: Recessionary gap (economy is DOWN)</h3>
+<p>Real GDP <b>&lt;</b> potential GDP, unemployment high, demand low.</p>
+<p><b>Cure: Expansionary fiscal policy</b></p>
+<ul><li>G ↑ → creates jobs → income ↑ → spending ↑</li><li>T ↓ → disposable income ↑ → spending ↑</li></ul>
+<div class="formula">G↑ / T↓ → AD shifts RIGHT → GDP↑, jobs↑, price↑ → gap closed</div></div>
+<div class="card"><h3>Gap 2: Inflationary gap (economy is OVERHEATED)</h3>
+<p>Real GDP <b>&gt;</b> potential GDP, prices rising very fast.</p>
+<p><b>Cure: Contractionary fiscal policy</b></p>
+<ul><li>G ↓ → overall demand falls</li><li>T ↑ → disposable income falls → spending falls</li></ul>
+<div class="formula">G↓ / T↑ → AD shifts LEFT → inflation controlled</div></div>
+<div class="graphs" data-graphs="rec,expf,inf,conf"></div>
+<div class="card" style="margin-top:14px"><h3>Types of fiscal policy</h3><div class="scroll"><table>
+<tr><th>Type</th><th>What it means</th><th>Keyword</th></tr>
+<tr><td>Expansionary</td><td>G↑ and/or T↓ to fight recession</td><td>Boost</td></tr>
+<tr><td>Contractionary</td><td>G↓ and/or T↑ to fight inflation</td><td>Cool down</td></tr>
+<tr><td>Discretionary</td><td>Government <b>deliberately decides</b>, passes a law, then implements. Not automatic.</td><td>By choice</td></tr>
+<tr><td>Automatic stabilisers (non-discretionary)</td><td>Work by themselves with no new law: progressive income tax, unemployment benefits</td><td>Auto</td></tr>
+</table></div>
+<div class="easy">💡 Recession mein income girti hai to tax khud kam ho jata hai aur benefits barh jate hain. No new law needed = automatic stabiliser.</div></div>
+<div class="card"><h3>Budget words</h3><ul>
+<li><b>Budget deficit:</b> G &gt; T (usual with expansionary policy)</li>
+<li><b>Budget surplus:</b> T &gt; G</li><li><b>Balanced budget:</b> G = T</li>
+<li><b>Public debt:</b> total borrowing built up from past deficits</li>
+<li><b>Crowding out:</b> government borrows more → interest rate ↑ → private investment ↓</li></ul></div>
+<div class="card"><h3>Multiplier: why Rs 1 of spending makes more than Rs 1 of GDP</h3>
+<p>Government pays a builder → builder shops → shopkeeper shops → and so on. This chain is the <b>ripple effect</b>.</p>
+<div class="formula">MPC + MPS = 1<br>Spending multiplier = 1/(1−MPC) = 1/MPS<br>Tax multiplier = −MPC/(1−MPC)<br>Change in GDP = multiplier × change in G (or T)</div>
+<p><b>Example:</b> MPC = 0.8 → spending multiplier = 1/0.2 = <b>5</b>; tax multiplier = −0.8/0.2 = <b>−4</b>. G↑ by 10 → GDP↑ 50. Tax cut of 10 → GDP↑ only 40.</p>
+<div class="trick">⭐ Exam trick: spending is <b>stronger</b> than an equal tax cut, because part of a tax cut is saved first. If G and T both rise by the same amount, GDP rises by that amount (balanced-budget multiplier = 1).</div></div>
+<div class="card"><h3>Policy lags — 4 types (R-D-I-I)</h3><div class="scroll"><table>
+<tr><th>Lag</th><th>Delay in…</th><th>Example</th></tr>
+<tr><td>1. Recognition</td><td>Noticing the problem (data comes late)</td><td>Recession started months ago, report arrives now</td></tr>
+<tr><td>2. Decision (legislative)</td><td>Deciding what to do and passing it</td><td>Parliament debates the budget</td></tr>
+<tr><td>3. Implementation</td><td>Putting the decision into action</td><td>Tenders before a road is built</td></tr>
+<tr><td>4. Impact (effect)</td><td>The economy responding</td><td>Jobs and spending rise slowly</td></tr>
+</table></div>
+<div class="easy">💡 <b>Doctor story:</b> bimari pata chali (recognition) → dawa decide hui (decision) → dawa di (implementation) → asar hua (impact).</div>
+<p>Fiscal policy has a <b>long decision lag</b> (parliament). Monetary policy is decided quickly but has a <b>long impact lag</b>.</p></div>
+<div class="card"><h3>Limitations of fiscal policy</h3><p>Time lags · crowding out · rising debt · political pressure (spending before elections) · tax cuts may be saved, not spent · cannot fix cost-push inflation and unemployment at the same time.</p></div>
+</section>
+
+<section id="money" data-title="3. Monetary Policy">
+<div class="card"><h3>What is monetary policy?</h3>
+<p>The central bank (in Pakistan, the <b>State Bank of Pakistan, SBP</b>) controls <b>money supply and interest rates</b> to control inflation and support growth.</p></div>
+<div class="card"><h3>Instruments</h3><div class="scroll"><table>
+<tr><th>Instrument</th><th>Expansionary (fight recession)</th><th>Contractionary (fight inflation)</th></tr>
+<tr><td><b>Policy rate</b></td><td>Decrease → borrowing cheap</td><td>Increase → borrowing costly</td></tr>
+<tr><td><b>OMO</b> (T-bills, government securities)</td><td>SBP <b>BUYS</b> → money into banks</td><td>SBP <b>SELLS</b> → money out of banks</td></tr>
+<tr><td><b>CRR</b> (share of deposits kept with SBP)</td><td>Decrease → more to lend</td><td>Increase → less to lend</td></tr>
+</table></div>
+<div class="easy">💡 <b>BIG / SOS:</b> <b>B</b>uy = money <b>I</b>n = <b>G</b>rowth. <b>S</b>ell = money <b>O</b>ut = <b>S</b>low.</div>
+<div class="trick">Your notes say the government obtains funds from SBP via Treasury bills. In current law (SBP Amendment Act 2022), the government cannot borrow directly from SBP; it sells T-bills mainly to banks, and SBP buys and sells them in the market. Follow your teacher's wording, but understand the difference.</div></div>
+<div class="card"><h3>Monetary base (the "base money")</h3>
+<p>Total money created by the central bank:</p>
+<ol><li><b>Currency in circulation</b> — cash with the public</li><li><b>Vault cash</b> — cash inside commercial bank vaults</li><li><b>Commercial bank reserves</b> held with SBP</li></ol>
+<div class="formula">Money multiplier = 1 / CRR<br>Money supply change = money multiplier × new reserves</div>
+<p>CRR = 10% → multiplier 10 → Rs 100 new reserves can create up to Rs 1,000. (Simple model: banks lend all extra, people keep no extra cash.)</p></div>
+<div class="card"><h3>Monetary policy and the gaps</h3>
+<div class="formula">Recessionary gap: MS↑ → interest↓ → I↑, C↑ → AD right → GDP↑<br><br>Inflationary gap: MS↓ → interest↑ → I↓, C↓ → AD left → inflation↓</div></div>
+<div class="card"><h3>Effect of interest rate ⭐</h3><div class="scroll"><table>
+<tr><th>Interest rate</th><th>Investment</th><th>Unemployment</th><th>Economic growth</th><th>Inflation</th></tr>
+<tr><td><b>RISES ↑</b></td><td>Falls ↓</td><td>Rises ↑</td><td>Slows ↓</td><td>Falls ↓</td></tr>
+<tr><td><b>FALLS ↓</b></td><td>Rises ↑</td><td>Falls ↓</td><td>Faster ↑</td><td>Rises ↑</td></tr>
+</table></div><div class="easy">💡 Loan mehenga → factory nahi lagti → jobs kam → growth slow.</div></div>
+<div class="graphs" data-graphs="ms,inv"></div>
+<div class="card" style="margin-top:14px"><h3>Money targeting rule</h3>
+<p>The central bank grows the money supply at a <b>fixed, announced rate</b> (Friedman's "k-percent rule"), instead of changing policy by judgement.</p>
+<div class="formula">%ΔM + %ΔV = %ΔP + %ΔY<br>Money growth = inflation target + real GDP growth − velocity growth</div>
+<p><b>Example:</b> target inflation 5%, real growth 4%, velocity steady → money should grow <b>9%</b>.</p>
+<p><b>Weakness:</b> works only if velocity is stable. In real life velocity changes, so many central banks now target inflation or interest rates.</p></div>
+<div class="card"><h3>Taylor Rule and FFR ⭐</h3>
+<p><b>FFR (Federal Funds Rate)</b> is the US rate at which banks lend reserves to each other overnight. The Taylor Rule tells what the policy rate <i>should</i> be.</p>
+<div class="formula">i = r* + π + 0.5(π − π*) + 0.5(output gap)<br>output gap % = (Y − Y*) / Y* × 100</div>
+<div class="scroll"><table><tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>i</td><td>recommended policy rate (FFR)</td></tr><tr><td>r*</td><td>neutral real interest rate (usually 2%)</td></tr>
+<tr><td>π</td><td>actual inflation</td></tr><tr><td>π*</td><td>target inflation (usually 2%)</td></tr>
+<tr><td>Y, Y*</td><td>actual and potential GDP</td></tr></table></div>
+<p><b>Example:</b> r*=2, π=5, π*=2, output gap=+2 → i = 2 + 5 + 0.5(3) + 0.5(2) = <b>9.5%</b>.</p>
+<div class="trick">Inflation above target → raise rate. Output below potential (negative gap) → lower rate. Keep the minus sign for a recession.</div></div>
+</section>
+
+<section id="infl" data-title="4. Inflation">
+<div class="card"><h3>Demand-pull vs cost-push</h3><div class="scroll"><table>
+<tr><th></th><th>Demand-pull</th><th>Cost-push</th></tr>
+<tr><td>Cause</td><td>Too much demand ("too much money chasing too few goods")</td><td>Production costs rise (oil, wages, raw material, currency depreciation)</td></tr>
+<tr><td>Curve</td><td>AD shifts <b>right</b></td><td>SRAS shifts <b>left</b></td></tr>
+<tr><td>Price</td><td>↑</td><td>↑</td></tr>
+<tr><td>Output</td><td>↑</td><td>↓</td></tr>
+<tr><td>Unemployment</td><td>↓</td><td>↑</td></tr>
+<tr><td>Policy</td><td>Contractionary works well</td><td>Hard: tightening lowers prices but worsens jobs</td></tr>
+</table></div>
+<p><b>Stagflation</b> = <b>stag</b>nation + in<b>flation</b>: high inflation, falling output and rising unemployment together.</p>
+<div class="easy">💡 <b>Pull</b> = buyers prices ko upar kheenchte hain. <b>Push</b> = cost prices ko neeche se dhakka deti hai.</div></div>
+<div class="graphs" data-graphs="dp,cp"></div>
+</section>
+
+<section id="qtm" data-title="5. QTM">
+<div class="card"><h3>Quantity Theory of Money</h3>
+<p>The general price level of goods and services is <b>directly proportional to money in circulation</b> (when V and Y stay constant).</p>
+<div class="formula">M × V = P × Y</div>
+<ul><li><b>M</b> money supply</li><li><b>V</b> velocity: how many times one rupee is spent in a year</li><li><b>P</b> price level</li><li><b>Y</b> real output</li></ul>
+<p><b>P × Y = nominal GDP</b> = total spending = C + I + G (+ NX).</p>
+<div class="formula">P = MV / Y &nbsp;&nbsp; Y = MV / P<br>V = PY / M &nbsp;&nbsp; M = PY / V</div>
+<p><b>Conclusion:</b> when money supply grows faster than production, the price level usually rises → inflation.</p>
+<p><b>Ripple effect:</b> when M and V rise, people spend more; money enters one place, moves to another and keeps circulating.</p>
+<div class="easy">💡 Economy mein sirf 10 mangoes aur Rs 100 (V = 1) → har mango Rs 10. Paisa Rs 200, mangoes wahi → Rs 20. Yahi inflation hai.</div></div>
+<div class="card"><h3>Solved examples</h3>
+<p><b>1.</b> 2025: M = 2.9B, V = 4.5, Y = 11B. P = (2.9 × 4.5) / 11 = <b>1.19</b></p>
+<p><b>2.</b> 2026: M = 3.3B, V = 4.61, P = 54. Y = (3.3 × 4.61) / 54 = <b>0.28B</b></p>
+<div class="trick">⚠️ Your printed sheet shows V = −4.61 and the answer −0.28. Velocity and real output <b>cannot be negative</b>, so this looks like a typing mistake. If the exam gives the same numbers, write 0.28 and check with your teacher if you can.</div></div>
+<div class="card"><h3>Growth-rate version (very common in case studies)</h3>
+<div class="formula">%M + %V = %P + %Y</div>
+<p>M grows 12%, V constant, Y grows 4% → inflation = 12 + 0 − 4 = <b>8%</b>.</p></div>
+</section>
+
+<section id="graphsec" data-title="6. Graphs">
+<div class="card"><h3>How to draw any AD–AS graph in 4 steps</h3><ol>
+<li>Axes: vertical = Price level (P), horizontal = Real GDP (Y).</li>
+<li>Draw AD (down), SRAS (up), LRAS (straight vertical at Yf).</li>
+<li>Shift only the curve that the story changes. Name it AD2 or SRAS2.</li>
+<li>Mark the new point E2, then P2 and Y2 with dotted lines. Write one line explaining.</li></ol></div>
+<div class="graphs" data-graphs="eq,rec,inf,expf,conf,dp,cp,case,ms,inv"></div>
+</section>
+
+<section id="num" data-title="7. Numericals">
+<div class="card"><h3>Practice machine — new numbers every time</h3>
+<div class="row" id="numTypes"></div></div>
+<div class="card"><div id="numQ">Pick a type above.</div>
+<div class="row" id="numAns" hidden><input type="text" id="numIn" inputmode="decimal" placeholder="Your answer" aria-label="Your answer"><button class="go" id="numCheck">Check</button><button id="numSteps">Show steps</button><button id="numNext">New question</button></div>
+<div id="numOut"></div></div>
+<div class="card"><h3>Formula sheet</h3><div class="formula">MV = PY<br>Multiplier = 1/(1−MPC)<br>Tax multiplier = −MPC/(1−MPC)<br>ΔG needed = GDP gap / multiplier<br>Money multiplier = 1/CRR<br>Y = C + I + G + NX<br>C = a + MPC(Y − T)<br>i = r* + π + 0.5(π−π*) + 0.5(gap)</div></div>
+</section>
+
+<section id="case" data-title="8. Case Study">
+<div class="card"><h3>Supply Shocks and Policy Response in "Econoland"</h3>
+<p>Econoland is a mid-sized economy at full-employment output (LRAS) with stable inflation of 3%. In early 2026 two events happen together:</p>
+<p><b>Global energy crisis:</b> a geopolitical conflict disrupts oil shipping routes; energy and transport costs surge by 40%.</p>
+<p><b>Fiscal stimulus:</b> before an election, the government passes a large infrastructure bill and cuts personal income taxes.</p>
+<p>Central bank economists warn that unemployment is ticking up due to higher business costs, while rapid government spending is creating severe upward pressure on prices.</p></div>
+<div class="card"><h3>Solve it in 4 lines</h3><div class="scroll"><table>
+<tr><th>Event</th><th>Curve</th><th>Price</th><th>Output</th></tr>
+<tr><td>Oil cost +40%</td><td>SRAS left (cost-push)</td><td>↑</td><td>↓</td></tr>
+<tr><td>G↑ and T↓</td><td>AD right (demand-pull)</td><td>↑</td><td>↑</td></tr>
+<tr><td><b>Both together</b></td><td></td><td><b>↑ for sure</b></td><td><b>Uncertain</b> (depends which shift is bigger)</td></tr>
+</table></div>
+<p>Unemployment is rising at first, so the supply shock is currently stronger → <b>stagflation</b> risk.</p></div>
+<div class="graphs" data-graphs="case"></div>
+<div class="card" style="margin-top:14px"><h3>Likely questions — answer first, then open</h3>
+<details><summary>1. What happens to price level and real GDP?</summary><p>SRAS shifts left and AD shifts right. Price level rises strongly. Real GDP change is uncertain; with unemployment rising, it is likely slightly lower (stagflation).</p></details>
+<details><summary>2. What is rising inflation with falling output and rising unemployment called?</summary><p><b>Stagflation.</b> A leftward SRAS shift gives a higher price level (cost-push inflation) and lower real GDP (stagnant growth).</p></details>
+<details><summary>3. Which types of inflation are present?</summary><p>Both: cost-push (energy) and demand-pull (stimulus).</p></details>
+<details><summary>4. What is the central bank's dilemma?</summary><p>Raising rates reduces inflation but raises unemployment further. Cutting rates helps jobs but worsens inflation.</p></details>
+<details><summary>5. What policy would you recommend?</summary><p>(a) Raise the policy rate gradually to stop inflation expectations. (b) Scale back or delay the broad tax cut; give targeted relief to poor households. (c) Supply-side steps: energy alternatives, transport efficiency, infrastructure that raises capacity. Explain the trade-off.</p></details>
+<details><summary>6. Is the stimulus discretionary or automatic? What lags apply?</summary><p>Discretionary, because government deliberately passed it. Recognition, decision, implementation and impact lags apply; infrastructure has a long implementation lag.</p></details>
+<details><summary>7. Taylor rule: inflation is 7%, target 3%, r* = 2%, output gap −1%. Rate?</summary><p>i = 2 + 7 + 0.5(4) + 0.5(−1) = <b>10.5%</b>. (These numbers are a practice assumption, not part of the case.)</p></details>
+</div></section>
+
+<section id="cards" data-title="9. Flashcards">
+<div class="card"><p id="cardInfo"></p><div class="flash" id="flash" role="button" tabindex="0"></div>
+<div class="row"><button class="go" id="knew">✅ I knew it</button><button id="again">🔁 Show again later</button><button id="restart">Restart</button></div></div>
+</section>
+
+<section id="tests" data-title="📝 Tests">
+<div class="card"><h3>Choose a part</h3><p>Answer all, press <b>Show my result</b>. Explanations appear for every question. Pass mark 80%.</p><div class="row" id="parts"></div></div>
+<div class="card" id="quiz" hidden></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={get(){try{return JSON.parse(localStorage.getItem('macroScores'))||{}}catch(e){return{}}},set(v){try{localStorage.setItem('macroScores',JSON.stringify(v))}catch(e){}}};
+
+/* tabs */
+document.querySelectorAll('section').forEach(s=>{
+  const b=document.createElement('button');b.textContent=s.dataset.title;b.dataset.for=s.id;
+  b.onclick=()=>show(s.id);$('#nav').appendChild(b);});
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.for===id));
+  scrollTo(0,0);}
+
+/* abbreviations */
+const AB=[['AD','Aggregate Demand','Total spending in the economy'],['AS','Aggregate Supply','Total output produced'],['SRAS','Short-Run Aggregate Supply','Upward sloping supply'],['LRAS','Long-Run Aggregate Supply','Vertical line at full employment'],['GDP','Gross Domestic Product','Value of final goods and services in a year'],['RGDP','Real GDP','GDP without price changes'],['NGDP','Nominal GDP','GDP at current prices = P × Y'],['Yf / Y*','Full-employment (potential) output','Normal maximum output'],['Y','Real output / income','Quantity produced'],['Yd','Disposable income','Y − T'],['P','Price level','Average of prices'],['C','Consumption','Household spending'],['I','Investment','Business spending on capital'],['G','Government spending','Government purchases'],['T','Taxes','Money government collects'],['TR','Transfer payments','Payments without work, e.g. pension'],['NX','Net exports','Exports − imports'],['X / M','Exports / Imports (in trade formulas)','In MV = PY, M means money supply'],['M / MS','Money supply','Total money in the economy'],['MD','Money demand','Money people want to hold'],['V','Velocity of money','Times a rupee is spent per year'],['QTM','Quantity Theory of Money','MV = PY'],['MPC','Marginal Propensity to Consume','Share of extra income spent'],['MPS','Marginal Propensity to Save','Share of extra income saved; 1 − MPC'],['FP','Fiscal Policy','Government spending and tax'],['MP','Monetary Policy','Central bank money and interest rate'],['SBP','State Bank of Pakistan','Central bank of Pakistan'],['CB','Central Bank','Controls money supply'],['OMO','Open Market Operations','Buying and selling government securities'],['T-bill','Treasury bill','Short-term government borrowing paper'],['CRR','Cash Reserve Requirement / Ratio','Share of deposits banks keep with SBP'],['MB','Monetary Base','Currency + bank reserves'],['FFR','Federal Funds Rate','US overnight interbank rate'],['π','Inflation rate','Greek letter pi'],['π*','Target inflation','What central bank wants'],['r*','Neutral real interest rate','Rate that neither speeds nor slows economy'],['i','Nominal interest (policy) rate','Includes inflation'],['Δ','Change in','Greek letter delta'],['CPI','Consumer Price Index','Measures consumer prices'],['BISP','Benazir Income Support Programme','Transfer payment example']];
+function abbr(q=''){q=q.toLowerCase();$('#abbrT').innerHTML='<tr><th>Short</th><th>Full form</th><th>Easy meaning</th></tr>'+AB.filter(r=>r.join(' ').toLowerCase().includes(q)).map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');}
+$('#find').oninput=e=>abbr(e.target.value);abbr();
+
+/* graphs */
+function frame(inner,xl,yl){return `<svg viewBox="0 0 385 275" role="img"><path d="M45 12V240H340" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="4" y="12">${yl}</text><text x="340" y="268" text-anchor="end">${xl}</text>${inner}</svg>`;}
+const X=v=>45+v*2.9,Y=v=>240-v*2.2;
+const ln=(x1,y1,x2,y2,c,dash)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${c}" stroke-width="${dash?1:2.5}" ${dash?'stroke-dasharray="4 3"':''}/>`;
+const tx=(x,y,t,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const BLUE='#3b6fe0',RED='#e0513b',GRAY='#888';
+/* d = AD shift, s = SRAS shift. one=true: show a single state without the old curve */
+function adas({d=0,s=0,one=false}){
+  let g=ln(50,0,50,96,GRAY)+tx(X(50),Y(96)-2,'LRAS','middle');
+  const curve=(k,off,n)=>{const ad=k==='ad';
+    g+=ln(18+off,ad?82:18,82+off,ad?18:82,ad?BLUE:RED)+tx(X(82+off)+2,Y(ad?18:82)+(ad?12:-2),n);};
+  if(!one||!d)curve('ad',0,d?'AD1':'AD');
+  if(d)curve('ad',d,one?'AD':'AD2');
+  if(!one||!s)curve('sr',0,s?'SRAS1':'SRAS');
+  if(s)curve('sr',s,one?'SRAS':'SRAS2');
+  const pt=(x,y,e,p,q)=>{g+=ln(0,y,x,y,GRAY,1)+ln(x,0,x,y,GRAY,1)+`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="currentColor"/>`+tx(X(x)-6,Y(y)-7,e,'end')+tx(40,Y(y)+4,p,'end')+(q?tx(X(x),254,q,'middle'):'');};
+  const x=50+(d+s)/2,y=50+(d-s)/2,moved=d||s;
+  if(one){pt(x,y,'E','P',x===50?'':'Y');}
+  else{pt(50,50,moved?'E1':'E',moved?'P1':'P','');if(moved)pt(x,y,'E2','P2',Math.abs(x-50)<6?'':'Y2');if(moved&&Math.abs(x-50)<6&&x!==50)g+=tx(X(x)-4,268,'Y2','end');}
+  g+=tx(X(50),254,'Yf','middle');
+  return frame(g,'Real GDP (Y)','P');}
+function msG(){return frame(ln(40,0,40,90,BLUE)+tx(X(40),Y(90)-3,'MS1','middle')+ln(62,0,62,90,BLUE)+tx(X(62),Y(90)-3,'MS2','middle')+ln(15,85,90,15,RED)+tx(X(90),Y(15),'MD')+ln(0,61.7,40,61.7,GRAY,1)+ln(0,41.1,62,41.1,GRAY,1)+tx(40,Y(61.7)+4,'r1','end')+tx(40,Y(41.1)+4,'r2','end'),'Money','r');}
+function invG(){return frame(ln(12,85,88,15,BLUE)+tx(X(88),Y(15),'ID')+ln(0,66.6,32,66.6,GRAY,1)+ln(32,0,32,66.6,GRAY,1)+ln(0,33.4,68,33.4,GRAY,1)+ln(68,0,68,33.4,GRAY,1)+tx(40,Y(66.6)+4,'r1','end')+tx(40,Y(33.4)+4,'r2','end')+tx(X(32),254,'I1','middle')+tx(X(68),254,'I2','middle'),'Investment (I)','r');}
+const G={
+ eq:['Long-run equilibrium',()=>adas({}),'AD, SRAS and LRAS meet. Economy at full employment.'],
+ rec:['Recessionary gap',()=>adas({d:-24,one:true}),'Y is LEFT of Yf: output below potential, unemployment high.'],
+ inf:['Inflationary gap',()=>adas({d:24,one:true}),'Y is RIGHT of Yf: economy overheated, prices high.'],
+ expf:['Expansionary policy (closing recession)',()=>recFix(-24),'Start at E1 (recession). G↑/T↓ shifts AD right to E2 at Yf.'],
+ conf:['Contractionary policy (closing inflation)',()=>recFix(24),'Start at E1 (overheated). G↓/T↑ shifts AD left to E2 at Yf.'],
+ dp:['Demand-pull inflation',()=>adas({d:24}),'AD right: P↑ and Y↑.'],
+ cp:['Cost-push inflation (stagflation)',()=>adas({s:-24}),'SRAS left: P↑ but Y↓.'],
+ case:['Case study: oil shock + stimulus',()=>adas({d:18,s:-26}),'P rises a lot. Y falls slightly here; it depends on which shift is bigger.'],
+ ms:['Money market: money supply rises',msG,'MS right → interest rate falls from r1 to r2.'],
+ inv:['Investment demand',invG,'Interest rate falls r1→r2, investment rises I1→I2.']};
+function recFix(d0){
+  const x=50+d0/2,y=50+d0/2;
+  let g=ln(50,0,50,96,GRAY)+tx(X(50),Y(96)-2,'LRAS','middle')+ln(18,18,82,82,RED)+tx(X(82),Y(82)-3,'SRAS')
+   +ln(18+d0,82,82+d0,18,BLUE)+tx(X(82+d0),Y(18)+13,'AD1')+ln(18,82,82,18,BLUE)+tx(X(82),Y(18)+13,'AD2');
+  [[x,y,'E1','P1','Y1'],[50,50,'E2','P2','Yf']].forEach(([a,b,e,p,q])=>{g+=ln(0,b,a,b,GRAY,1)+ln(a,0,a,b,GRAY,1)+`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="currentColor"/>`+tx(X(a)-6,Y(b)-7,e,'end')+tx(40,Y(b)+4,p,'end')+tx(X(a),254,q,'middle');});
+  return frame(g,'Real GDP (Y)','P');}
+document.querySelectorAll('[data-graphs]').forEach(el=>el.innerHTML=el.dataset.graphs.split(',').map(k=>`<figure>${G[k][1]()}<figcaption><b>${G[k][0]}.</b> ${G[k][2]}</figcaption></figure>`).join(''));
+
+/* numericals */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],f=n=>Math.round(n*100)/100;
+const NUM={
+ 'MV = PY':()=>{const M=R(2,9)*100,V=R(2,8),P=pick([2,4,5,8,10]),Yv=M*V/P,w=pick(['P','Y','V','M']);
+  const q={P:[`M = ${M}, V = ${V}, Y = ${f(Yv)}. Find P.`,P,`P = MV/Y = ${M}×${V}/${f(Yv)} = ${P}`],Y:[`M = ${M}, V = ${V}, P = ${P}. Find real output Y.`,Yv,`Y = MV/P = ${M}×${V}/${P} = ${f(Yv)}`],V:[`M = ${M}, P = ${P}, Y = ${f(Yv)}. Find V.`,V,`V = PY/M = ${P}×${f(Yv)}/${M} = ${V}`],M:[`V = ${V}, P = ${P}, Y = ${f(Yv)}. Find M.`,M,`M = PY/V = ${P}×${f(Yv)}/${V} = ${M}`]}[w];return q;},
+ 'Inflation (%)':()=>{const m=R(8,18),y=R(2,6),v=pick([0,0,1,2,-1]);return[`Money supply grows ${m}%, velocity changes ${v}%, real GDP grows ${y}%. Inflation %?`,m+v-y,`%P = %M + %V − %Y = ${m} + (${v}) − ${y} = ${m+v-y}%`];},
+ 'Multiplier':()=>{const c=pick([0.5,0.6,0.75,0.8,0.9]),g=R(1,9)*10,k=f(1/(1-c));return pick([[`MPC = ${c}. Find the spending multiplier.`,k,`1/(1−${c}) = ${k}`],[`MPC = ${c}, G rises by ${g}. Change in GDP?`,f(k*g),`multiplier ${k} × ${g} = ${f(k*g)}`],[`MPC = ${c}, taxes are cut by ${g}. Change in GDP?`,f((k-1)*g),`tax multiplier = −${c}/(1−${c}) = −${f(k-1)}. ΔGDP = −${f(k-1)} × (−${g}) = +${f((k-1)*g)}`],[`Recessionary gap = ${f(k*g)}, MPC = ${c}. How much must G rise?`,g,`ΔG = gap / multiplier = ${f(k*g)}/${k} = ${g}`]]);},
+ 'Money multiplier':()=>{const c=pick([5,10,20,25]),d=R(1,9)*100;return[`CRR = ${c}%. New reserves = ${d}. Maximum increase in money supply?`,d*100/c,`multiplier = 1/${c/100} = ${100/c}. ${100/c} × ${d} = ${d*100/c}`];},
+ 'Y = C + I + G':()=>{const C=R(30,60)*10,I=R(10,30)*10,g=R(10,30)*10,a=R(5,20)*10,c=pick([0.5,0.6,0.75,0.8]),T=R(2,8)*10,n=R(-5,5)*10,eq=f((a-c*T+I+g)/(1-c));
+  return pick([[`C = ${C}, I = ${I}, G = ${g}, net exports = ${n}. Find Y.`,C+I+g+n,`Y = ${C}+${I}+${g}+(${n}) = ${C+I+g+n}`],[`Y = ${C+I+g}, C = ${C}, I = ${I}, no trade. Find G.`,g,`G = Y − C − I = ${C+I+g} − ${C} − ${I} = ${g}`],[`C = ${a} + ${c}(Y − T), T = ${T}, I = ${I}, G = ${g}. Find equilibrium Y.`,eq,`Y = ${a} + ${c}(Y−${T}) + ${I} + ${g} → ${f(1-c)}Y = ${f(a-c*T+I+g)} → Y = ${eq}`]]);},
+ 'Taylor / FFR':()=>{const r=2,pt=2,p=R(0,8),gap=R(-4,4),i=r+p+0.5*(p-pt)+0.5*gap;return[`r* = ${r}%, inflation = ${p}%, target = ${pt}%, output gap = ${gap}%. Taylor rule FFR (%)?`,i,`i = ${r} + ${p} + 0.5(${p}−${pt}) + 0.5(${gap}) = ${i}%`];}};
+let cur,curType,streak=0;
+function newNum(){cur=NUM[curType]();$('#numQ').innerHTML=`<b>${curType}</b> — ${cur[0]} <br><small>Round to 2 decimals. Correct in a row: ${streak}</small>`;$('#numIn').value='';$('#numOut').innerHTML='';$('#numAns').hidden=false;}
+Object.keys(NUM).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{curType=k;streak=0;newNum();document.querySelectorAll('#numTypes button').forEach(x=>x.classList.toggle('on',x===b));};$('#numTypes').appendChild(b);});
+let answered=false;
+$('#numCheck').onclick=()=>{const raw=$('#numIn').value.replace(/[,%\s]/g,''),v=Number(raw);
+  if(!raw||isNaN(v)){$('#numOut').innerHTML='<div class="result fail">Type a number first.</div>';return;}
+  const ok=Math.abs(v-cur[1])<0.011;if(!cur.done){streak=ok?streak+1:0;cur.done=true;}
+  $('#numOut').innerHTML=`<div class="result ${ok?'pass':'fail'}">${ok?'✅ Correct!':'❌ Not yet.'} ${cur[2]}<br><small>Correct in a row: ${streak}${streak>=3?' — mastered 🎉':''}</small></div>`;};
+$('#numIn').onkeydown=e=>{if(e.key==='Enter')$('#numCheck').click();};
+$('#numSteps').onclick=()=>{cur.done=true;streak=0;$('#numOut').innerHTML=`<div class="result pass">${cur[2]}</div>`;};
+$('#numNext').onclick=newNum;
+
+/* quizzes: [question, correct, wrong, wrong, wrong, explanation, graph?] */
+const PARTS=[
+['Part 1 · Basics (easy)',[
+['AD stands for','Aggregate Demand','Average Demand','Annual Deficit','Automatic Demand','AD is total spending in the economy.'],
+['Which is correct?','AD = C + I + G + NX','AD = M × V + T','AD = C + S + T','AD = G − T','Four spenders: households, firms, government, foreigners.'],
+['The LRAS curve is','vertical at potential output','horizontal','downward sloping','upward sloping','In the long run output does not depend on the price level.'],
+['Inflation means','a continuous rise in the general price level','a rise in the price of one good','a fall in all prices','a rise in real output','It is the general level, and it keeps rising.'],
+['Disposable income is','income after taxes','income before taxes','government income','income that is saved','Yd = Y − T.'],
+['Real GDP differs from nominal GDP because it','removes the effect of price changes','includes imports','excludes government','is always larger','Real GDP measures quantity.'],
+['Which shifts SRAS to the left?','A rise in oil prices','A cut in income tax','Better technology','Higher government spending','Higher costs reduce supply.'],
+['Which shifts AD to the right?','A cut in taxes','A rise in interest rate','A fall in government spending','A fall in money supply','Lower tax → more disposable income → more C.']]],
+['Part 2 · Fiscal policy ⭐',[
+['Fiscal policy is conducted by','the government, using spending and taxes','the central bank, using interest rates','commercial banks, using loans','firms, using investment','Government = fiscal. Central bank = monetary.'],
+['The two basic tools of fiscal policy are','government spending and taxation','policy rate and CRR','OMO and money supply','exports and imports','G and T.'],
+['In a recessionary gap','real GDP is below potential GDP','real GDP is above potential GDP','prices rise very fast','unemployment is very low','Economy is down.'],
+['The correct cure for a recessionary gap is','raise G or cut T','cut G or raise T','raise the CRR','sell government securities','Expansionary policy.'],
+['The correct cure for an inflationary gap is','raise T or cut G','cut T and raise G','cut the policy rate','buy government securities','Contractionary policy; AD shifts left.'],
+['Discretionary fiscal policy means','a deliberate change in spending or taxes by government decision','changes that happen automatically','changes in interest rate','no action at all','By choice; needs legislation and implementation.'],
+['Which is an automatic stabiliser?','Unemployment benefits','A newly passed dam project','A new tax law','An SBP rate cut','It works without any new decision.'],
+['A budget deficit occurs when','G is greater than T','T is greater than G','G equals T','exports exceed imports','Government spends more than it collects.'],
+['Crowding out means','government borrowing raises interest rates and reduces private investment','too many people seek jobs','imports replace exports','taxes fall automatically','Government competes with firms for funds.'],
+['The delay in noticing an economic problem is the','recognition lag','implementation lag','impact lag','decision lag','Data arrives late.'],
+['Which sequence of lags is correct?','Recognition → Decision → Implementation → Impact','Impact → Recognition → Decision → Implementation','Decision → Recognition → Impact → Implementation','Recognition → Impact → Decision → Implementation','R-D-I-I.'],
+['A tax cut raises AD mainly because','disposable income rises, so consumption rises','government spending rises','money supply falls','exports fall','More money in pocket.'],
+['If MPC = 0.75, the spending multiplier is','4','0.25','3','1.33','1/(1−0.75) = 4.']]],
+['Part 3 · Monetary policy & inflation',[
+['Monetary policy in Pakistan is run by','the State Bank of Pakistan','the Ministry of Finance','Parliament','commercial banks','SBP is the central bank.'],
+['To increase money supply through OMO, SBP should','buy government securities','sell government securities','raise the CRR','raise the policy rate','Buy = money goes into banks.'],
+['A higher cash reserve requirement','reduces lending: contractionary','raises lending: expansionary','has no effect','cuts taxes','Banks must keep more, lend less.'],
+['Which is part of the monetary base?','Bank reserves held with SBP','Company shares','Real estate','Government spending','Base = currency + vault cash + reserves.'],
+['A rise in interest rate usually','lowers investment and raises unemployment','raises investment and growth','lowers unemployment','raises AD','Costly loans slow the economy.'],
+['Demand-pull inflation is caused by','aggregate demand rising faster than supply','higher oil prices','higher wages raising costs','a fall in money supply','Buyers pull prices up.'],
+['Cost-push inflation shows as','SRAS shifting left','AD shifting right','AD shifting left','LRAS shifting right','Costs push prices up.'],
+['Stagflation is','high inflation with falling output and high unemployment','low inflation with high growth','falling prices with recession','high growth with low unemployment','Stagnation + inflation.'],
+['The money targeting rule says the central bank should','grow money supply at a steady announced rate','change taxes every month','keep interest at zero','fix government spending','Friedman k-percent rule.'],
+['The Taylor rule is used to set the','policy interest rate','tax rate','exchange rate','wage rate','Based on inflation gap and output gap.'],
+['FFR stands for','Federal Funds Rate','Fiscal Finance Rule','Fixed Foreign Rate','Federal Fiscal Reserve','US overnight interbank rate.'],
+['In MV = PY, V means','velocity of money','value of goods','volume of output','variable cost','How often money changes hands.']]],
+['Part 4 · Tricky & complicated',[
+['Government raises G and taxes by the same amount (MPC = 0.8). GDP will','rise by that amount','not change','fall by that amount','rise by five times that amount','Balanced-budget multiplier = 1 (5 − 4).'],
+['For the same size, which raises GDP most?','An increase in government spending','A tax cut','A tax increase','Neither has any effect','Part of a tax cut is saved first.'],
+['MPC rises from 0.6 to 0.8. The spending multiplier','rises from 2.5 to 5','falls from 5 to 2.5','stays the same','rises from 1.6 to 1.8','1/0.4 = 2.5 and 1/0.2 = 5.'],
+['Which is NOT discretionary fiscal policy?','Tax revenue falling on its own during a recession','Parliament approving a road project','A new income tax cut','Cutting the development budget','That is an automatic stabiliser.'],
+['Heavy government borrowing for stimulus may be weakened by','crowding out of private investment','a lower interest rate','a higher money multiplier','a fall in public debt','Interest rises, I falls.'],
+['SRAS shifts left and AD shifts right together. What is certain?','The price level rises','Real GDP rises','Real GDP falls','The price level is unchanged','Both push P up; output effects oppose each other.'],
+['To fight cost-push inflation with contractionary policy, the cost is','even lower output and more unemployment','higher output','lower unemployment','faster growth','This is the policy dilemma.'],
+['Parliament approves a dam but building starts 8 months later. This is','implementation lag','recognition lag','impact lag','no lag','Decision made, action delayed.'],
+['Fiscal policy usually has a longer ____ lag than monetary policy.','decision','impact on exchange','velocity','price','Budgets need parliament.'],
+['If velocity is constant and money grows 10% while real output grows 10%, inflation is','0%','10%','20%','1%','%P = 10 + 0 − 10.'],
+['Money targeting fails mainly when','velocity is unstable','velocity is constant','output is measured','inflation is zero','The link between M and nominal GDP breaks.'],
+['Under the Taylor rule, a negative output gap (other things equal)','lowers the recommended rate','raises the recommended rate','has no effect','raises the inflation target','0.5 × negative number.'],
+['Inflation rises by 1 percentage point. The Taylor rule rate rises by','1.5 points','0.5 points','1 point','2 points','π counts once plus 0.5 in the gap.'],
+['An economy is overheating before an election and government cuts taxes. Result?','Inflationary gap widens','Recessionary gap opens','Inflation falls','AD shifts left','Expansionary policy at the wrong time.'],
+['SBP sells securities while government raises spending. The policies are','pulling in opposite directions','both expansionary','both contractionary','both fiscal','Monetary contractionary, fiscal expansionary.']]],
+['Part 5 · Graph test',[
+['What does this graph show?','Recessionary gap','Inflationary gap','Long-run equilibrium','Cost-push inflation','Output Y is left of Yf.',()=>adas({d:-24,one:true})],
+['Which fiscal policy fits this graph?','Raise T or cut G','Cut T or raise G','Do nothing: full employment','Cut T and raise G together','Output is right of Yf: inflationary gap.',()=>adas({d:24,one:true})],
+['What happened from E1 to E2?','Demand-pull inflation','Cost-push inflation','Deflation','Recession','AD moved right; P and Y both rose.',()=>adas({d:24})],
+['What happened from E1 to E2?','A negative supply shock','An increase in government spending','A tax cut','Better technology','SRAS moved left; P up, Y down.',()=>adas({s:-24})],
+['This movement is best explained by','a tax increase','a tax cut','higher government spending','a rise in oil price','AD moved left; P and Y both fell.',()=>adas({d:-24})],
+['Which policy moves the economy from E1 to E2 here?','Expansionary','Contractionary','Supply shock','Neutral','Recession closed by shifting AD right.',()=>recFix(-24)],
+['AD and SRAS both moved. The clearest result is','a much higher price level','a much higher real GDP','a lower price level','no change','Case-study situation.',()=>adas({d:18,s:-26})],
+['In this money market, SBP most likely','bought government securities','sold government securities','raised the CRR','raised the policy rate','MS right, interest rate down.',msG],
+['When r falls from r1 to r2, this graph shows investment','rising','falling','unchanged','becoming zero','Cheaper borrowing.',invG]]],
+['Part 6 · Numericals',[
+['M = 500, V = 4, Y = 1000. P = ?','2','0.5','8','4','500×4/1000 = 2.'],
+['M = 200, P = 5, Y = 160. V = ?','4','6.25','1.25','8','PY/M = 800/200.'],
+['MPC = 0.8 and G rises by 50. GDP rises by','250','200','40','50','Multiplier 5 × 50.'],
+['MPC = 0.8 and taxes are cut by 50. GDP rises by','200','250','40','50','Tax multiplier −4 × −50.'],
+['Recessionary gap is 600, MPC = 0.75. Required rise in G?','150','600','450','200','600 / 4.'],
+['C = 700, I = 200, G = 250, X = 100, imports = 150. Y = ?','1100','1400','1250','1150','700+200+250+(100−150).'],
+['C = 100 + 0.8Y, I = 150, G = 50, no tax. Equilibrium Y = ?','1500','300','1250','375','0.2Y = 300.'],
+['CRR = 20%, new reserves 100. Maximum money created?','500','20','100','2000','1/0.2 = 5.'],
+['r* = 2, π = 6, target 2, output gap 0. Taylor rate?','10%','8%','6%','12%','2 + 6 + 0.5×4 = 10.'],
+['r* = 2, π = 4, target 2, output gap −2. Taylor rate?','6%','8%','7%','4%','2 + 4 + 1 − 1 = 6.']]],
+['Part 7 · Final mock (case study + mixed)',[
+['Econoland\'s oil cost surge mainly shifts','SRAS left','SRAS right','AD left','LRAS right','Business costs rise.'],
+['Its infrastructure bill and tax cut shift','AD right','AD left','SRAS left','money demand only','G↑ and C↑.'],
+['The stimulus is an example of','expansionary discretionary fiscal policy','contractionary monetary policy','an automatic stabiliser','open market operation','Government deliberately passed it.'],
+['Rising prices with rising unemployment in Econoland is','stagflation','deflationary gap','secular stagnation','full employment','Also types: cost-push.'],
+['The central bank wants to reduce inflation. It should','raise the policy rate','cut the policy rate','buy securities','cut the CRR','Accept some loss of output.'],
+['The main drawback of that action now is','unemployment may rise further','prices will rise faster','government spending rises','oil becomes cheaper','Trade-off.'],
+['Which would help both inflation and output?','Policies that raise aggregate supply','A larger tax cut','Printing more money','A higher CRR','Shifting SRAS right lowers P and raises Y.'],
+['The stimulus was timed badly because the economy was','already at full employment','in deep recession','facing deflation','without a central bank','Extra demand mostly raises prices.'],
+['Inflation 3% → 7%, target 3%, r* 2%, gap −1%. Taylor rate?','10.5%','11%','7%','9.5%','2 + 7 + 2 − 0.5.'],
+['The simple QTM predicts that doubling M with V and Y fixed will','double P','halve P','double Y','leave P unchanged','Direct proportion.']]]];
+
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+function scores(){const s=store.get();$('#scores').innerHTML='<div class="scroll"><table><tr><th>Part</th><th>Best score</th></tr>'+PARTS.map((p,i)=>`<tr><td>${p[0]}</td><td>${s[i]===undefined?'not done':s[i]+'% '+(s[i]>=80?'✅':'🔁')}</td></tr>`).join('')+'</table></div>';}
+function quiz(i,only){
+  const qs=shuffle(only||PARTS[i][1]).map(q=>({q,opts:shuffle(q.slice(1,5))}));
+  const box=$('#quiz');box.hidden=false;
+  box.innerHTML=`<h3>${PARTS[i][0]}${only?' — retry mistakes':''}</h3>`+qs.map((o,n)=>`<div class="q" id="q${n}">${o.q[6]?o.q[6]():''}<p>${n+1}. ${o.q[0]}</p>${o.opts.map((x,k)=>`<label><input type="radio" name="q${n}" value="${k}"> ${x}</label>`).join('')}<div class="why">💡 ${o.q[5]}</div></div>`).join('')+'<div id="res" aria-live="polite"></div><button class="go" id="submit">Show my result</button>';
+  $('#submit').onclick=()=>{
+    const ans=qs.map((o,n)=>box.querySelector(`input[name=q${n}]:checked`));
+    const left=ans.map((a,n)=>a?0:n+1).filter(Boolean);
+    if(left.length){$('#res').innerHTML=`<div class="result fail">Answer question(s) ${left.join(', ')} first.</div>`;return;}
+    const wrong=[];
+    qs.forEach((o,n)=>{const el=$('#q'+n);el.classList.add('graded');
+      el.querySelectorAll('label').forEach((l,k)=>{l.querySelector('input').disabled=true;
+        if(o.opts[k]===o.q[1])l.classList.add('right');else if(l.querySelector('input').checked)l.classList.add('wrong');});
+      if(o.opts[+ans[n].value]!==o.q[1])wrong.push(o.q);});
+    const got=qs.length-wrong.length,pc=Math.round(got/qs.length*100);
+    if(!only){const s=store.get();s[i]=Math.max(pc,s[i]||0);store.set(s);scores();}
+    $('#res').innerHTML=`<div class="result ${pc>=80?'pass':'fail'}"><b>Result: ${got}/${qs.length} (${pc}%)</b><br>${pc===100?'Perfect 🌟 Move to the next part.':pc>=80?'Good. Fix the few mistakes, then move on.':pc>=50?'Half way. Re-read the topic and retry.':'Go back to the lesson first, slowly. You can do it.'}<br><small>Green = correct answer. Scroll up to read explanations.</small></div><div class="row">${wrong.length?'<button id="retry">Retry my mistakes</button>':''}<button id="redo">Restart part</button>${i<PARTS.length-1?'<button class="go" id="nextp">Next part →</button>':''}</div>`;
+    $('#submit').hidden=true;
+    if(wrong.length)$('#retry').onclick=()=>quiz(i,wrong);
+    $('#redo').onclick=()=>quiz(i);
+    if($('#nextp'))$('#nextp').onclick=()=>quiz(i+1);
+    $('#res').scrollIntoView({block:'center'});
+  };
+  document.querySelectorAll('#parts button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  box.scrollIntoView();scrollBy(0,-70);}
+PARTS.forEach((p,i)=>{const b=document.createElement('button');b.textContent=`${p[0]} (${p[1].length})`;b.onclick=()=>quiz(i);$('#parts').appendChild(b);});
+scores();
+
+/* flashcards */
+const CARDS=[['Define fiscal policy','Use of government spending and taxation by the government to control the economy.'],['Two basic fiscal tools','Government spending (G)\nTaxation (T)'],['Recessionary gap','Real GDP < potential GDP\nHigh unemployment, low demand'],['Inflationary gap','Real GDP > potential GDP\nPrices rising fast'],['Expansionary fiscal policy','G↑, T↓ → AD right'],['Contractionary fiscal policy','G↓, T↑ → AD left'],['Discretionary fiscal policy','Deliberate decision to change spending or taxes: deliberate, legislate, implement.'],['Automatic stabilisers','Progressive tax, unemployment benefits'],['4 policy lags','Recognition\nDecision\nImplementation\nImpact'],['Spending multiplier','1 / (1 − MPC)'],['Tax multiplier','−MPC / (1 − MPC)'],['Crowding out','Government borrowing → interest↑ → private investment↓'],['QTM equation','M × V = P × Y'],['QTM conclusion','Money grows faster than output → inflation'],['3 monetary instruments','Policy rate\nOpen market operations\nCash reserve requirement'],['SBP buys T-bills','Money supply rises (expansionary)'],['Monetary base','Currency in circulation + vault cash + reserves with SBP'],['Money targeting rule','Grow money at a fixed rate:\ninflation target + real growth − velocity growth'],['Taylor rule','i = r* + π + 0.5(π − π*) + 0.5(output gap)'],['Demand-pull inflation','AD shifts right: P↑, Y↑'],['Cost-push inflation','SRAS shifts left: P↑, Y↓'],['Stagflation','High inflation + falling output + rising unemployment'],['Interest rate rises','Investment↓, unemployment↑, growth↓, inflation↓'],['National income identity','Y = C + I + G + NX']];
+let deck,done;
+function restart(){deck=shuffle(CARDS);done=0;card();}
+let back=false;
+function card(){back=false;const c=deck[0];$('#flash').textContent=c?c[0]:'🎉 All cards done!';$('#cardInfo').textContent=`Known ${done}/${CARDS.length}. Say the answer aloud, then tap the card.`;}
+const flip=()=>{if(!deck[0])return;back=!back;$('#flash').textContent=deck[0][back?1:0];};
+$('#flash').onclick=flip;$('#flash').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
+$('#knew').onclick=()=>{if(deck.shift())done++;card();};
+$('#again').onclick=()=>{if(deck[0])deck.push(deck.shift());card();};
+$('#restart').onclick=restart;
+restart();show('start');
+</script>
+</body>
+</html>
